@@ -1,0 +1,580 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), var(--font-telugu), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), var(--font-telugu), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-telugu: var(--font-telugu), var(--font-jakarta), sans-serif;
+  --color-navy: #0b1929;
+  --color-navy-deep: #07111d;
+  --color-hydro: #0284c7;
+  --color-hydro-bright: #0ea5e9;
+  --color-emergency: #dc2626;
+  --color-emergency-dark: #b91c1c;
+  --color-amber-tank: #facc15;
+  --color-eco: #16a34a;
+  --color-eco-dark: #15803d;
+}
+
+/* =====================================================================
+   TRI-PARADIGM DESIGN SYSTEM: FUSION | SKEUOMORPHISM | NEUMORPHISM | BRUTALISM
+   ===================================================================== */
+
+:root,
+[data-design-mode="fusion"] {
+  --sp-bg: #e5edf4;
+  --sp-bg-pattern: radial-gradient(rgba(11, 15, 25, 0.085) 1.15px, transparent 1.15px);
+  --sp-bg-size: 22px 22px;
+  --sp-surface: #f2f6fa;
+  --sp-surface-alt: #e9f0f7;
+  --sp-surface-elevated: #ffffff;
+  --sp-ink: #0b0f19;
+  --sp-muted: #42546a;
+  --sp-dark-panel: #0c1928;
+  --sp-dark-panel-2: #12243a;
+  --sp-border-color: #0b0f19;
+  --sp-border-w: 2.5px;
+  --sp-radius: 20px;
+  --sp-radius-sm: 12px;
+  --sp-radius-pill: 999px;
+  --sp-card-bg: linear-gradient(155deg, #f8fbfe 0%, #e9f0f7 100%);
+  --sp-card-shadow:
+    5px 5px 0px #0b0f19,
+    0 18px 34px -18px rgba(11, 15, 25, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+  --sp-card-hover-shadow:
+    7px 7px 0px #0b0f19,
+    0 24px 44px -16px rgba(11, 15, 25, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  --sp-well-bg: #e1e9f2;
+  --sp-well-shadow:
+    inset 5px 5px 10px rgba(15, 23, 42, 0.14),
+    inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --sp-nm-shadow:
+    7px 7px 14px rgba(140, 158, 179, 0.48),
+    -7px -7px 14px rgba(255, 255, 255, 0.96);
+  --sp-btn-shadow:
+    3px 3px 0px #0b0f19,
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  --sp-btn-active-shadow:
+    1px 1px 0px #0b0f19,
+    inset 0 2px 4px rgba(0, 0, 0, 0.28);
+  --sp-rivet-display: block;
+  --sp-hazard-opacity: 1;
+}
+
+/* SKEUOMORPHISM — Machined steel, rivets, specular bevels & glossy enamel */
+[data-design-mode="skeuo"] {
+  --sp-bg: #c6d0da;
+  --sp-bg-pattern:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(15, 23, 42, 0.03) 1px,
+      rgba(15, 23, 42, 0.03) 3px
+    ),
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.45), transparent 55%);
+  --sp-bg-size: 100% 6px, 100% 100%;
+  --sp-surface: #dce3ea;
+  --sp-surface-alt: #cfd8e2;
+  --sp-surface-elevated: #edf2f7;
+  --sp-ink: #0f172a;
+  --sp-muted: #3d4f63;
+  --sp-dark-panel: #111b27;
+  --sp-dark-panel-2: #1c2c3e;
+  --sp-border-color: #64748b;
+  --sp-border-w: 1.5px;
+  --sp-radius: 18px;
+  --sp-radius-sm: 10px;
+  --sp-radius-pill: 999px;
+  --sp-card-bg: linear-gradient(175deg, #f8fafc 0%, #e4ebf2 38%, #cfd8e2 100%);
+  --sp-card-shadow:
+    0 22px 36px -14px rgba(15, 23, 42, 0.48),
+    0 4px 10px rgba(15, 23, 42, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.16);
+  --sp-card-hover-shadow:
+    0 28px 46px -14px rgba(15, 23, 42, 0.56),
+    0 6px 14px rgba(15, 23, 42, 0.26),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.18);
+  --sp-well-bg: linear-gradient(180deg, #b8c4d1 0%, #d3dde7 100%);
+  --sp-well-shadow:
+    inset 0 4px 10px rgba(15, 23, 42, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+  --sp-nm-shadow:
+    0 10px 20px -6px rgba(15, 23, 42, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.14);
+  --sp-btn-shadow:
+    0 6px 12px rgba(15, 23, 42, 0.36),
+    0 2px 0 rgba(15, 23, 42, 0.45),
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.22);
+  --sp-btn-active-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.4),
+    inset 0 3px 6px rgba(0, 0, 0, 0.35);
+  --sp-rivet-display: block;
+  --sp-hazard-opacity: 0.9;
+}
+
+/* NEUMORPHISM — Soft sculpted monochromatic dual-shadow porcelain slate */
+[data-design-mode="neumorph"] {
+  --sp-bg: #e0e7ef;
+  --sp-bg-pattern: none;
+  --sp-bg-size: auto;
+  --sp-surface: #e0e7ef;
+  --sp-surface-alt: #e0e7ef;
+  --sp-surface-elevated: #e5ebf3;
+  --sp-ink: #1b2838;
+  --sp-muted: #52657a;
+  --sp-dark-panel: #162333;
+  --sp-dark-panel-2: #1f3045;
+  --sp-border-color: rgba(255, 255, 255, 0.55);
+  --sp-border-w: 1px;
+  --sp-radius: 28px;
+  --sp-radius-sm: 18px;
+  --sp-radius-pill: 999px;
+  --sp-card-bg: #e0e7ef;
+  --sp-card-shadow:
+    12px 12px 24px #bcc6d3,
+    -12px -12px 24px #ffffff;
+  --sp-card-hover-shadow:
+    16px 16px 30px #b5c0ce,
+    -16px -16px 30px #ffffff;
+  --sp-well-bg: #e0e7ef;
+  --sp-well-shadow:
+    inset 7px 7px 14px #bcc6d3,
+    inset -7px -7px 14px #ffffff;
+  --sp-nm-shadow:
+    8px 8px 16px #bcc6d3,
+    -8px -8px 16px #ffffff;
+  --sp-btn-shadow:
+    6px 6px 12px #b6c1cf,
+    -6px -6px 12px #ffffff;
+  --sp-btn-active-shadow:
+    inset 5px 5px 10px rgba(15, 23, 42, 0.25),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.22);
+  --sp-rivet-display: none;
+  --sp-hazard-opacity: 0.4;
+}
+
+/* BRUTALISM — Raw newsprint cream, 4px pure ink borders, hard zero-blur shadows */
+[data-design-mode="brutal"] {
+  --sp-bg: #fffdf0;
+  --sp-bg-pattern:
+    linear-gradient(to right, rgba(11, 15, 25, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 15, 25, 0.08) 1px, transparent 1px);
+  --sp-bg-size: 36px 36px;
+  --sp-surface: #ffffff;
+  --sp-surface-alt: #fef3c7;
+  --sp-surface-elevated: #ffffff;
+  --sp-ink: #000000;
+  --sp-muted: #262626;
+  --sp-dark-panel: #0a0a0a;
+  --sp-dark-panel-2: #171717;
+  --sp-border-color: #000000;
+  --sp-border-w: 3.5px;
+  --sp-radius: 4px;
+  --sp-radius-sm: 2px;
+  --sp-radius-pill: 4px;
+  --sp-card-bg: #ffffff;
+  --sp-card-shadow: 7px 7px 0px #000000;
+  --sp-card-hover-shadow: 10px 10px 0px #000000;
+  --sp-well-bg: #fff7cc;
+  --sp-well-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.14);
+  --sp-nm-shadow: 5px 5px 0px #000000;
+  --sp-btn-shadow: 5px 5px 0px #000000;
+  --sp-btn-active-shadow: 1px 1px 0px #000000;
+  --sp-rivet-display: none;
+  --sp-hazard-opacity: 1;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 112px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--sp-bg);
+    color: var(--sp-ink);
+    font-family: var(--font-jakarta), var(--font-telugu), system-ui, sans-serif;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 3px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2.5px solid #0284c7;
+    outline-offset: 1px;
+  }
+}
+
+.sampurna-root {
+  min-height: 100vh;
+  background-color: var(--sp-bg);
+  background-image: var(--sp-bg-pattern);
+  background-size: var(--sp-bg-size);
+  color: var(--sp-ink);
+  transition: background-color 280ms ease, color 220ms ease;
+}
+
+.sampurna-container {
+  width: min(1260px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .sampurna-container {
+    width: calc(100% - 28px);
+  }
+}
+
+/* =====================================================================
+   SHARED TACTILE PRIMITIVES
+   ===================================================================== */
+
+.sp-card {
+  position: relative;
+  background: var(--sp-card-bg);
+  border: var(--sp-border-w) solid var(--sp-border-color);
+  border-radius: var(--sp-radius);
+  box-shadow: var(--sp-card-shadow);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 280ms ease,
+    border-radius 260ms ease,
+    border-color 220ms ease;
+}
+
+.sp-card-hover:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: var(--sp-card-hover-shadow);
+}
+
+.sp-well {
+  background: var(--sp-well-bg);
+  box-shadow: var(--sp-well-shadow);
+  border-radius: var(--sp-radius-sm);
+  border: 1px solid rgba(11, 15, 25, 0.08);
+  transition: background 260ms ease, box-shadow 260ms ease, border-radius 240ms ease;
+}
+
+[data-design-mode="brutal"] .sp-well {
+  border: 2.5px solid #000000;
+}
+
+.sp-nm-pill {
+  background: var(--sp-surface);
+  box-shadow: var(--sp-nm-shadow);
+  border-radius: var(--sp-radius-pill);
+  border: var(--sp-border-w) solid var(--sp-border-color);
+  transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-design-mode="neumorph"] .sp-nm-pill {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.sp-btn {
+  border: var(--sp-border-w) solid var(--sp-border-color);
+  border-radius: var(--sp-radius-pill);
+  box-shadow: var(--sp-btn-shadow);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 160ms ease, border-radius 240ms ease;
+}
+
+[data-design-mode="neumorph"] .sp-btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sp-btn:hover {
+  transform: translate(-1px, -2px);
+  filter: brightness(1.04);
+}
+
+.sp-btn:active {
+  transform: translate(1px, 2px);
+  box-shadow: var(--sp-btn-active-shadow);
+}
+
+/* Brushed steel dark console card (Skeuomorphism anchor) */
+.sp-steel-panel {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(155deg, #132539 0%, #0b1623 55%, #060d16 100%);
+  border: var(--sp-border-w) solid var(--sp-border-color);
+  border-radius: var(--sp-radius);
+  box-shadow:
+    6px 6px 0px #000000,
+    0 28px 55px -20px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+  color: #f1f5f9;
+}
+
+[data-design-mode="neumorph"] .sp-steel-panel {
+  background: linear-gradient(145deg, #182738, #0f1b28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    14px 14px 28px rgba(15, 23, 42, 0.45),
+    -8px -8px 20px rgba(255, 255, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-design-mode="brutal"] .sp-steel-panel {
+  background: #0b0f19;
+  border: 4px solid #000000;
+  box-shadow: 9px 9px 0px #facc15;
+}
+
+/* Realistic machined Phillips rivet screw */
+.sp-rivet {
+  display: var(--sp-rivet-display);
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #f8fafc 0%, #94a3b8 55%, #334155 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 1.5px 2px rgba(0, 0, 0, 0.45);
+}
+
+.sp-rivet::after {
+  content: "";
+  position: absolute;
+  inset: 5px 2.5px;
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 1px;
+  transform: rotate(-32deg);
+}
+
+/* Industrial hazard stripe bar */
+.sp-hazard-stripe {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #facc15 0px,
+    #facc15 14px,
+    #0b0f19 14px,
+    #0b0f19 28px
+  );
+  opacity: var(--sp-hazard-opacity);
+}
+
+.sp-hazard-stripe-thin {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #facc15 0px,
+    #facc15 10px,
+    #0b0f19 10px,
+    #0b0f19 20px
+  );
+  opacity: var(--sp-hazard-opacity);
+}
+
+/* Glossy amber metal tank plate (inspired by Sampurna yellow vacuum truck) */
+.sp-yellow-plate {
+  background: linear-gradient(170deg, #ffe033 0%, #facc15 48%, #eab308 100%);
+  border: var(--sp-border-w) solid #0b0f19;
+  border-radius: var(--sp-radius-sm);
+  color: #0b0f19;
+  box-shadow:
+    4px 4px 0px #0b0f19,
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(161, 98, 7, 0.4);
+}
+
+[data-design-mode="neumorph"] .sp-yellow-plate {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    6px 6px 14px rgba(180, 140, 10, 0.35),
+    -4px -4px 12px rgba(255, 255, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+[data-design-mode="brutal"] .sp-yellow-plate {
+  background: #ffd400;
+  border: 3.5px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+/* Recessed LCD Telemetry Screen (Skeuomorphism) */
+.sp-lcd {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(56, 189, 248, 0.04) 0px,
+      rgba(56, 189, 248, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #071923 0%, #0a2634 100%);
+  border: 2px solid #1e3a4c;
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #67e8f9;
+  font-family: var(--font-mono), monospace;
+  text-shadow: 0 0 10px rgba(103, 232, 249, 0.45);
+}
+
+.sp-lcd-green {
+  color: #4ade80;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+.sp-lcd-amber {
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.45);
+}
+
+/* Marquee Ticker */
+@keyframes sampurnaMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.sp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sampurnaMarquee 32s linear infinite;
+}
+
+.sp-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Liquid tank sight-glass bubble rise */
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(10px) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-96px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.sp-bubble {
+  animation: bubbleRise 2.6s ease-in infinite;
+}
+
+/* Subtle emergency beacon pulse */
+@keyframes beaconPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+.pulse-emergency {
+  animation: beaconPulse 2.1s infinite;
+}
+
+/* Tactile form inputs */
+.sp-input {
+  width: 100%;
+  background: var(--sp-well-bg);
+  box-shadow: var(--sp-well-shadow);
+  color: var(--sp-ink);
+  border: 2px solid transparent;
+  border-radius: var(--sp-radius-sm);
+  padding: 0.78rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 180ms ease;
+}
+
+.sp-input::placeholder {
+  color: color-mix(in srgb, var(--sp-muted) 72%, transparent);
+  font-weight: 500;
+}
+
+.sp-input:focus {
+  border-color: #0284c7;
+  background: var(--sp-surface-elevated);
+}
+
+[data-design-mode="brutal"] .sp-input {
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+[data-design-mode="brutal"] .sp-input:focus {
+  background: #fffbeb;
+  box-shadow: 5px 5px 0px #0284c7;
+}
+
+/* Glass specular sheen on sight glass */
+.sp-glass-dome {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 38%,
+      rgba(255, 255, 255, 0) 56%,
+      rgba(0, 0, 0, 0.14) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

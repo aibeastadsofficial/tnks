@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  phone        String?
+  passwordHash String
+  role         String    @default("CUSTOMER") // CUSTOMER | STAFF | ADMIN
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  eyebrow     String
+  category    String
+  description String
+  duration    String
+  priceFrom   Int
+  image       String
+  features    String   @default("[]") // JSON array of strings
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Booking {
+  id            String   @id @default(cuid())
+  reference     String   @unique
+  serviceId     String
+  serviceName   String
+  customerName  String
+  email         String
+  phone         String
+  postalCode    String
+  address       String?
+  date          String // YYYY-MM-DD
+  timeSlot      String // e.g. "14:00"
+  timeSlotLabel String // e.g. "02:00 PM"
+  price         Int
+  status        String   @default("confirmed")
+  isFirstBooking Boolean  @default(false)
+  userId        String?
+  user          User?    @relation(fields: [userId], references: [id])
+  createdAt     DateTime @default(now())
+}
+
+model Enquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  kind      String   @default("enquiry") // "enquiry" | "subscribe"
+  createdAt DateTime @default(now())
+}
+
+model SlotState {
+  id          String   @id @default(cuid())
+  serviceId   String
+  date        String // YYYY-MM-DD
+  timeSlot    String // e.g. "14:00"
+  capacity    Int      @default(1)
+  bookedCount Int      @default(0)
+  updatedAt   DateTime @updatedAt
+  @@unique([serviceId, date, timeSlot])
+}
